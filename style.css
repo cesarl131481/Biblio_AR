@@ -1,0 +1,105 @@
+:root {
+  --tinta: #0f1f2e;
+  --tinta-2: #1b3247;
+  --senal: #ffd23f;
+  --blanco: #f7fafc;
+  --error: #ff8a80;
+  --radio: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: var(--blanco);
+  background: var(--tinta);
+}
+
+/* ---------- Inicio ---------- */
+.inicio {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+  max-width: 34rem;
+  margin: 0 auto;
+}
+.inicio[hidden] { display: none; }
+
+.inicio h1 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.lead { margin: 0; font-size: 1.05rem; line-height: 1.5; color: #c9d6e2; }
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: var(--radio);
+  padding: 0.95rem 1.25rem;
+  cursor: pointer;
+}
+.btn-principal { background: var(--senal); color: var(--tinta); font-size: 1.1rem; }
+.btn-principal:active { transform: translateY(1px); }
+.btn:focus-visible, summary:focus-visible, .archivo:focus-within {
+  outline: 3px solid var(--blanco);
+  outline-offset: 3px;
+}
+
+.json-opciones {
+  background: var(--tinta-2);
+  border-radius: var(--radio);
+  padding: 0.75rem 1rem;
+}
+.json-opciones summary { cursor: pointer; font-weight: 600; }
+.archivo {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px dashed #5d7a94;
+  border-radius: var(--radio);
+  cursor: pointer;
+}
+.archivo input { display: block; margin-top: 0.4rem; max-width: 100%; }
+.nota { margin: 0.6rem 0 0; font-size: 0.9rem; color: #a9bccd; }
+code { background: rgba(255,255,255,.1); padding: 0 .3em; border-radius: 4px; }
+
+.error { margin: 0; color: var(--error); font-weight: 600; }
+
+/* ---------- HUD ---------- */
+.hud {
+  position: fixed;
+  z-index: 10;
+  left: 0.75rem;
+  right: 0.75rem;
+  top: max(0.75rem, env(safe-area-inset-top));
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radio);
+  background: rgba(15, 31, 46, 0.78);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+.hud[hidden] { display: none; }
+.hud-fila { display: flex; justify-content: space-between; gap: 1rem; }
+.hud-etq { color: var(--senal); font-weight: 700; }
+
+/* ---------- Escena A-Frame / video de la cámara ---------- */
+a-scene { position: fixed; inset: 0; z-index: 1; }
+video { object-fit: cover; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-principal:active { transform: none; }
+}

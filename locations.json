@@ -1,0 +1,20 @@
+{
+  "locations": [
+    {
+      "id": "Punto 1",
+      "nombre": "Punto 1",
+      "lat": 7.037879,
+      "lng": -73.071744,
+      "tamano": 5,
+      "color": "#ffd23f"
+    },
+    {
+      "id": "Punto 2",
+      "nombre": "Puno 2",
+      "lat": 7.037806,
+      "lng": -73.071732,
+      "tamano": 3,
+      "color": "#ff5c8a"
+    }
+  ]
+}

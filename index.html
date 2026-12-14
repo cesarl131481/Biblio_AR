@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AR Geo · Cubo georreferenciado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Pantalla de inicio (el permiso de cámara/GPS/sensores requiere un toque del usuario) -->
+  <main id="inicio" class="inicio">
+    <h1>Cubos en el lugar exacto</h1>
+    <p class="lead">Apunta la cámara hacia las coordenadas cargadas y verás un cubo flotando allí.</p>
+
+    <button id="btn-iniciar" class="btn btn-principal" type="button">Iniciar AR</button>
+
+    <details class="json-opciones">
+      <summary>Usar mi propio archivo JSON</summary>
+      <label class="archivo">
+        <span>Elegir archivo .json</span>
+        <input id="input-json" type="file" accept="application/json,.json">
+      </label>
+      <p id="json-estado" class="nota">Por defecto se usa <code>locations.json</code>.</p>
+    </details>
+
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+
+  <!-- Indicadores sobre la cámara -->
+  <aside id="hud" class="hud" hidden>
+    <div class="hud-fila"><span class="hud-etq">GPS</span><span id="hud-gps">buscando…</span></div>
+    <div class="hud-fila"><span class="hud-etq">Más cercano</span><span id="hud-cercano">—</span></div>
+  </aside>
+
+  <!-- Dependencias AR -->
+  <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.5/aframe/build/aframe-ar.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
